@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para ti 💗</title>
+<style>
+body {
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.carta {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  width: 350px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+#texto {
+  font-size: 18px;
+  min-height: 120px;
+  white-space: pre-line;
+}
+
+button {
+  padding: 10px 20px;
+  margin: 10px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#si {
+  background-color: #ff4d6d;
+  color: white;
+}
+
+#no {
+  background-color: #ccc;
+}
+</style>
+</head>
+
+<body>
+
+<div class="carta">
+  <div id="texto"></div>
+  <div id="botones" style="display:none;">
+    <h3>¿Quieres ser mi novia? 💗</h3>
+    <button id="si" onclick="alert('Sabía que dirías que sí ❤️')">Sí</button>
+    <button id="no">No</button>
+  </div>
+</div>
+
+<script>
+const mensaje = `Nancy, sabes que no soy muy bueno con las palabras, pero haré un intento…
+
+Hemos pasado momentos difíciles juntos, pero algo que me gusta mucho de nosotros es que nunca nos rendimos. A pesar de todo, siempre encontramos la manera de salir adelante y eso me hace luchar y apreciar aún más lo que tenemos.
+
+Cada cosa que hemos vivido me ha enseñado lo importante que eres en mi vida. Estar contigo me ha enseñado a aprender, crecer y compartir recuerdos que quiero seguir construyendo y guardando por mucho tiempo más. Tu forma de ser me tiene loco, y la manera en que enfrentamos las cosas juntos hace que todo valga la pena.
+
+Deseo de verdad que nos vaya bien, que sigamos construyendo algo bonito y que lo nuestro dure mucho tiempo. Quiero seguir viviendo experiencias a tu lado, apoyarnos en lo bueno y en lo difícil, y cuidar lo que sentimos.
+
+Por todo lo que hemos vivido y por todo lo que quiero seguir viviendo contigo…`;
+
+let i = 0;
+function escribir() {
+  if (i < mensaje.length) {
+    document.getElementById("texto").innerHTML += mensaje.charAt(i);
+    i++;
+    setTimeout(escribir, 40);
+  } else {
+    document.getElementById("botones").style.display = "block";
+  }
+}
+escribir();
+
+const botonNo = document.getElementById("no");
+botonNo.addEventListener("mouseover", () => {
+  const x = Math.random() * 200 - 100;
+  const y = Math.random() * 200 - 100;
+  botonNo.style.transform = `translate(${x}px, ${y}px)`;
+});
+</script>
+
+</body>
+</html>
